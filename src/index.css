@@ -30,7 +30,7 @@ html, body, #root {
 }
 
 .animated-gradient-bg {
-  background: linear-gradient(120deg, #FFFFFF, #ECEEF1, #DDE1E6, #F5F6F8, #FFFFFF);
+  background: linear-gradient(120deg, #FFF1EE, #FFDCD3, #FFC9BC, #FFE6E0, #FFF1EE);
   background-size: 400% 400%;
   animation: gradientShift 7s ease infinite;
 }
@@ -44,12 +44,12 @@ html, body, #root {
 }
 
 .blob-gold {
-  background: #C5CAD1;
+  background: #FF9F8A;
   animation: floatBlob1 14s ease-in-out infinite;
 }
 
 .blob-wine {
-  background: #9AA1AB;
+  background: #FFC2B3;
   animation: floatBlob2 16s ease-in-out infinite;
 }
 
