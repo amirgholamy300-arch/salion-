@@ -131,15 +131,37 @@ function slotsForMonth(jm, dateObj) {
 
 /* ---------------- Design tokens ---------------- */
 const palette = {
-  bg: "#F6EFE9",
-  card: "#FFFCFA",
-  ink: "#2E2024",
-  inkSoft: "#6B5A5F",
-  wine: "#7C2A3B",
-  wineDeep: "#5C1E2C",
-  gold: "#B08A4E",
-  goldSoft: "#E7D3AE",
-  line: "#E3D6CC",
+  bg: "#F4F5F7",
+  card: "#FFFFFF",
+  ink: "#1F2328",
+  inkSoft: "#6B7280",
+  wine: "#4B545B",       // slate (icons, small dark controls)
+  accent: "#ABB2B6",     // light blue-grey (selected states, main button)
+  accentBorder: "#8D979D",
+  frame: "#C9D0D4",      // elegant frame line
+  wineDeep: "#1F2328",   // near-black for headings
+  gold: "#9AA1AB",       // silver grey
+  goldSoft: "#E5E7EB",   // light grey
+  line: "#E2E5E9",
+  field: "#F3F4F6",      // matte input background
+  fieldLine: "#D5D9DF",
+  danger: "#B42318",
+};
+
+/* قاب شیک: دو خط ظریف (قاب + پاسپارتو) */
+const cardFrame = {
+  backgroundColor: palette.card,
+  border: `1px solid ${palette.frame}`,
+  boxShadow: "inset 0 0 0 4px #F7F8F9, inset 0 0 0 5px #E6E9EC, 0 1px 3px rgba(16,24,40,0.06)",
+};
+const optionFrame = "inset 0 0 0 3px #FFFFFF, inset 0 0 0 4px #E6E9EC, 0 1px 2px rgba(16,24,40,0.06)";
+const optionFrameActive = "inset 0 0 0 3px rgba(255,255,255,0.55), 0 3px 8px rgba(31,35,40,0.12)";
+
+/* ---- اطلاعات تماس: فقط همین‌جا را عوض کن ---- */
+const CONTACT = {
+  phone: "09010508174",
+  instagram: "mohsengholami.84",
+  rubika: "newface",
 };
 
 const fontStack = "'Vazirmatn', Tahoma, 'Segoe UI', Arial, sans-serif";
@@ -419,7 +441,7 @@ export default function SalonBooking() {
 
       <main className="max-w-3xl mx-auto px-5 pb-20">
         {!storageOk && (
-          <div className="mb-6 rounded-xl px-4 py-3 text-sm text-center" style={{ backgroundColor: "#F6DCD9", color: palette.wineDeep }}>
+          <div className="mb-6 rounded-xl px-4 py-3 text-sm text-center" style={{ backgroundColor: "#FDECEA", color: palette.danger }}>
             مشکلی در ذخیره‌سازی پیش آمد. لطفاً دوباره تلاش کنید.
           </div>
         )}
@@ -446,7 +468,7 @@ export default function SalonBooking() {
         {loading ? (
           <p className="text-center py-10" style={{ color: palette.inkSoft }}>در حال بارگذاری...</p>
         ) : settings.bookingDisabled ? (
-          <div className="rounded-2xl p-8 text-center" style={{ backgroundColor: palette.card, border: `1px solid ${palette.line}` }}>
+          <div className="rounded-2xl p-8 text-center" style={cardFrame}>
             <Plane size={28} className="mx-auto mb-3" style={{ color: palette.wine }} />
             <h2 className="text-lg font-bold mb-2" style={{ color: palette.wineDeep }}>رزرو نوبت موقتاً غیرفعال است</h2>
             <p className="text-sm" style={{ color: palette.inkSoft }}>آرایشگاه فعلاً در دسترس نیست. لطفاً بعداً دوباره سر بزنید.</p>
@@ -454,7 +476,9 @@ export default function SalonBooking() {
         ) : (
           <>
             {/* Day cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            <div className="rounded-2xl p-5 mb-6" style={cardFrame}>
+              <p className="text-sm font-semibold mb-4" style={{ color: palette.inkSoft }}>روز مورد نظر را انتخاب کنید</p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {days.map((day) => {
                 const isActive = selectedDayKey === day.key;
                 const daySlots = slotsForMonth(day.jm, day.dateObj);
@@ -465,46 +489,45 @@ export default function SalonBooking() {
                     key={day.key}
                     onClick={() => openDay(day)}
                     disabled={isBlocked}
-                    className="rounded-2xl p-5 text-center transition backdrop-blur-md"
+                    className="rounded-2xl p-5 text-center transition"
                     style={{
-                      backgroundColor: isActive ? "rgba(124,42,59,0.55)" : "rgba(255,255,255,0.35)",
-                      border: `1px solid ${isActive ? "rgba(124,42,59,0.9)" : "rgba(176,138,78,0.45)"}`,
-                      boxShadow: isActive
-                        ? "0 0 18px rgba(124,42,59,0.65), 0 0 34px rgba(176,138,78,0.25)"
-                        : "0 0 10px rgba(176,138,78,0.3)",
+                      backgroundColor: isActive ? palette.accent : palette.card,
+                      border: `1.5px solid ${isActive ? palette.accentBorder : palette.frame}`,
+                      boxShadow: isActive ? optionFrameActive : optionFrame,
                       opacity: isBlocked ? 0.55 : 1,
                       cursor: isBlocked ? "not-allowed" : "pointer",
                     }}
                   >
-                    <div className="text-xs mb-1" style={{ color: isActive ? palette.goldSoft : palette.inkSoft }}>
+                    <div className="text-xs mb-1" style={{ color: isActive ? "#3A4249" : palette.inkSoft }}>
                       {day.label}
                     </div>
                     <div
                       className="text-base font-bold mb-1"
-                      style={{ color: isActive ? "#fff" : palette.ink, textDecoration: isFull ? "line-through" : "none" }}
+                      style={{ color: isActive ? palette.wineDeep : palette.ink, textDecoration: isFull ? "line-through" : "none" }}
                     >
                       {day.weekday}
                     </div>
                     <div
                       className="text-sm"
-                      style={{ color: isActive ? "#fff" : palette.inkSoft, textDecoration: isFull ? "line-through" : "none" }}
+                      style={{ color: isActive ? "#2B3137" : palette.inkSoft, textDecoration: isFull ? "line-through" : "none" }}
                     >
                       {day.jalaliDate}
                     </div>
                     {day.isMonday && (
-                      <div className="mt-2 text-xs font-semibold" style={{ color: palette.wine }}>تعطیل</div>
+                      <div className="mt-2 text-xs font-semibold" style={{ color: palette.danger }}>تعطیل</div>
                     )}
                     {isFull && (
-                      <div className="mt-2 text-xs font-semibold" style={{ color: palette.wine }}>پر شده</div>
+                      <div className="mt-2 text-xs font-semibold" style={{ color: palette.danger }}>پر شده</div>
                     )}
                   </button>
                 );
               })}
             </div>
+            </div>
 
             {/* Time slots */}
             {selectedDay && (
-              <div className="rounded-2xl p-5 mb-6" style={{ backgroundColor: palette.card, border: `1px solid ${palette.line}` }}>
+              <div className="rounded-2xl p-5 mb-6" style={cardFrame}>
                 <div className="flex items-center gap-2 mb-4">
                   <Clock size={16} style={{ color: palette.wine }} />
                   <span className="text-sm font-semibold">
@@ -523,12 +546,12 @@ export default function SalonBooking() {
                           key={t}
                           disabled={taken}
                           onClick={() => setSelectedTime(t)}
-                          className="px-4 py-2 rounded-xl text-sm font-medium transition backdrop-blur-sm"
+                          className="px-4 py-2 rounded-xl text-sm font-medium transition"
                           style={{
-                            backgroundColor: taken ? "rgba(239,231,225,0.6)" : active ? "rgba(124,42,59,0.6)" : "rgba(255,255,255,0.4)",
-                            color: taken ? "#B7A99F" : active ? "#fff" : palette.ink,
-                            border: `1px solid ${active ? "rgba(124,42,59,0.9)" : "rgba(176,138,78,0.4)"}`,
-                            boxShadow: active ? "0 0 14px rgba(124,42,59,0.6)" : "0 0 6px rgba(176,138,78,0.25)",
+                            backgroundColor: taken ? "#F1F2F4" : active ? palette.accent : "#FFFFFF",
+                            color: taken ? "#A3A9B2" : palette.wineDeep,
+                            border: `1.5px solid ${active ? palette.accentBorder : palette.frame}`,
+                            boxShadow: taken ? "none" : active ? optionFrameActive : optionFrame,
                             textDecoration: taken ? "line-through" : "none",
                             cursor: taken ? "not-allowed" : "pointer",
                           }}
@@ -544,7 +567,7 @@ export default function SalonBooking() {
 
             {/* Booking form */}
             {selectedDay && selectedTime && (
-              <form onSubmit={submitBooking} className="rounded-2xl p-5" style={{ backgroundColor: palette.card, border: `1px solid ${palette.line}` }}>
+              <form onSubmit={submitBooking} className="rounded-2xl p-5" style={cardFrame}>
                 <div className="mb-4">
                   <label className="flex items-center gap-2 text-sm mb-2" style={{ color: palette.inkSoft }}>
                     <User size={15} /> نام و نام خانوادگی
@@ -554,7 +577,7 @@ export default function SalonBooking() {
                     onChange={(e) => setName(e.target.value)}
                     placeholder="مثلاً محسن غلامی"
                     className="w-full px-4 py-2.5 rounded-xl text-sm outline-none"
-                    style={{ border: `1px solid ${palette.line}`, backgroundColor: "#fff" }}
+                    style={{ border: `1px solid ${palette.fieldLine}`, backgroundColor: palette.field }}
                   />
                 </div>
                 <div className="mb-5">
@@ -568,21 +591,21 @@ export default function SalonBooking() {
                     inputMode="numeric"
                     maxLength={11}
                     className="w-full px-4 py-2.5 rounded-xl text-sm outline-none"
-                    style={{ border: `1px solid ${palette.line}`, backgroundColor: "#fff" }}
+                    style={{ border: `1px solid ${palette.fieldLine}`, backgroundColor: palette.field }}
                   />
                 </div>
                 {formError && (
-                  <p className="text-xs mb-4" style={{ color: palette.wine }}>{formError}</p>
+                  <p className="text-xs mb-4" style={{ color: palette.danger }}>{formError}</p>
                 )}
                 <button
                   type="submit"
                   disabled={submitting || !name.trim() || !/^\d{11}$/.test(toEnglishDigits(phone))}
-                  className="w-full py-3 rounded-xl text-sm font-bold disabled:opacity-50 backdrop-blur-md"
+                  className="w-full py-3 rounded-xl text-sm font-bold disabled:opacity-50"
                   style={{
-                    backgroundColor: "rgba(124,42,59,0.75)",
-                    color: "#fff",
-                    border: "1px solid rgba(231,211,174,0.6)",
-                    boxShadow: "0 0 18px rgba(124,42,59,0.7), 0 0 34px rgba(176,138,78,0.35)",
+                    backgroundColor: palette.accent,
+                    color: palette.wineDeep,
+                    border: `1.5px solid ${palette.accentBorder}`,
+                    boxShadow: optionFrameActive,
                   }}
                 >
                   {submitting ? "در حال ثبت..." : "ثبت نوبت"}
@@ -628,7 +651,7 @@ export default function SalonBooking() {
           </div>
 
           {adminOpen && (
-            <div className="mt-4 rounded-2xl p-6" style={{ backgroundColor: palette.card, border: `1px solid ${palette.line}` }}>
+            <div className="mt-4 rounded-2xl p-6" style={cardFrame}>
               {!adminAuthed ? (
                 <form onSubmit={submitAdminPw} className="pt-1">
                   <h3 className="text-base font-bold mb-4 text-center" style={{ color: palette.wineDeep }}>ورود پنل مدیریت</h3>
@@ -640,7 +663,7 @@ export default function SalonBooking() {
                     className="w-full px-4 py-2.5 rounded-xl text-sm outline-none mb-3"
                     style={{ border: `1px solid ${palette.line}` }}
                   />
-                  {pwError && <p className="text-xs mb-3" style={{ color: palette.wine }}>{pwError}</p>}
+                  {pwError && <p className="text-xs mb-3" style={{ color: palette.danger }}>{pwError}</p>}
                   <button type="submit" className="w-full py-2.5 rounded-xl text-sm font-bold" style={{ backgroundColor: palette.wine, color: "#fff" }}>
                     ورود
                   </button>
@@ -716,8 +739,8 @@ export default function SalonBooking() {
       <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
         {contactOpen && (
           <div
-            className="rounded-2xl p-4 w-64 text-sm backdrop-blur-md"
-            style={{ backgroundColor: "rgba(255,255,255,0.9)", border: `1px solid ${palette.line}`, boxShadow: "0 8px 30px rgba(0,0,0,0.15)" }}
+            className="rounded-2xl p-4 w-64 text-sm"
+            style={{ backgroundColor: "#FFFFFF", border: `1px solid ${palette.line}`, boxShadow: "0 8px 30px rgba(16,24,40,0.18)" }}
           >
             <div className="flex items-center justify-between mb-3">
               <span className="font-bold" style={{ color: palette.wineDeep }}>راه‌های ارتباطی</span>
@@ -725,21 +748,21 @@ export default function SalonBooking() {
                 <X size={16} />
               </button>
             </div>
-            <a href="tel:09010508174" className="flex items-center gap-2 mb-2" style={{ color: palette.ink }}>
-              <Phone size={16} style={{ color: "#EA7A2E" }} /> 09010508174
+            <a href={`tel:${CONTACT.phone}`} className="flex items-center gap-2 mb-2" style={{ color: palette.ink }}>
+              <Phone size={16} style={{ color: "#EA7A2E" }} /> {CONTACT.phone}
             </a>
-            <a href="https://instagram.com/mohsengholami_84" target="_blank" rel="noreferrer" className="flex items-center gap-2 mb-2" style={{ color: palette.ink }}>
-              <Instagram size={16} style={{ color: "#EA7A2E" }} /> @mohsengholami_84
+            <a href={`https://instagram.com/${CONTACT.instagram}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 mb-2" style={{ color: palette.ink }}>
+              <Instagram size={16} style={{ color: "#EA7A2E" }} /> @{CONTACT.instagram}
             </a>
-            <a href="https://rubika.ir/newface" target="_blank" rel="noreferrer" className="flex items-center gap-2" style={{ color: palette.ink }}>
-              <MessageCircle size={16} style={{ color: "#EA7A2E" }} /> @newface
+            <a href={`https://rubika.ir/${CONTACT.rubika}`} target="_blank" rel="noreferrer" className="flex items-center gap-2" style={{ color: palette.ink }}>
+              <MessageCircle size={16} style={{ color: "#EA7A2E" }} /> @{CONTACT.rubika}
             </a>
           </div>
         )}
         <button
           onClick={() => setContactOpen((v) => !v)}
-          className="w-14 h-14 rounded-full flex items-center justify-center backdrop-blur-md"
-          style={{ backgroundColor: "#EA7A2E", boxShadow: "0 0 18px rgba(234,122,46,0.7)" }}
+          className="w-14 h-14 rounded-full flex items-center justify-center"
+          style={{ backgroundColor: "#EA7A2E", boxShadow: "0 6px 16px rgba(234,122,46,0.35)" }}
         >
           <Phone size={24} color="#fff" />
         </button>
