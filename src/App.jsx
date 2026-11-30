@@ -15,8 +15,8 @@ const ADMIN_PASSWORD = "MNewface2284";
 // عکس پشت دایره‌ی اول صفحه: یکی از این فایل‌ها را داخل پوشه‌ی public آپلود کن
 // (emblem.jpg یا emblem.png یا emblem.webp). اگر چیزی آپلود نکنی، طرح قیچی و شانه نشان داده می‌شود.
 const EMBLEM_FILES = ["/emblem.jpg", "/emblem.jpeg", "/emblem.webp", "/emblem.png", "/emblem.svg"];
-const EMBLEM_BLUR = 7;        // میزان تاری عکس (پیکسل)
-const EMBLEM_OPACITY = 0.5;   // شفافیت عکس (بین ۰ و ۱)
+const EMBLEM_BLUR = 4;        // میزان تاری عکس (پیکسل)
+const EMBLEM_OPACITY = 0.7;   // شفافیت عکس (بین ۰ و ۱)
 
 /* ---------------- helpers ---------------- */
 const FA = "۰۱۲۳۴۵۶۷۸۹";
