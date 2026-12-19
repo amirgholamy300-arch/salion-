@@ -154,7 +154,10 @@
   .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 22px; padding: 14px 16px; margin-bottom: 10px; }
   .row b { display: block; font-size: 14.5px; }
   .row small { display: block; font-size: 12px; color: var(--dim); }
-  .row.today { box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, .6), inset 0 0 0 1.5px rgba(159, 208, 255, .65), 0 16px 36px -12px rgba(0, 0, 0, .42); }
+  /* نوبت‌های امروز: رنگ کهربایی تا از بقیه جدا و خوانا باشند */
+  .row.today { background: linear-gradient(135deg, rgba(255, 184, 64, .5), rgba(255, 150, 40, .3)); box-shadow: inset 0 1px 1.5px rgba(255, 240, 200, .8), inset 0 0 0 1.5px rgba(255, 200, 100, .9), 0 16px 36px -12px rgba(0, 0, 0, .42); }
+  .row.today b { color: #fff4d6; font-weight: 800; text-shadow: 0 1px 6px rgba(60, 30, 0, .55); }
+  .row.today small { color: #ffe9bd; text-shadow: 0 1px 6px rgba(60, 30, 0, .55); }
   .del { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--danger); }
   .stat { margin: 0 0 8px; font-size: 13px; color: var(--dim); }
   .sub-h { font-size: 14px; font-weight: 700; margin: 14px 0 10px; }
