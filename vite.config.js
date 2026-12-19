@@ -6,10 +6,10 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
-      // دو صفحه: برنامه‌ی اصلی و صفحه‌ی لیکوئید گلس (/liquid-glass.html)
+      // دو صفحه: "/" = طراحی لیکوئید گلس، "/classic.html" = برنامه‌ی قبلی (React)
       input: {
         main: fileURLToPath(new URL("./index.html", import.meta.url)),
-        glass: fileURLToPath(new URL("./liquid-glass.html", import.meta.url)),
+        classic: fileURLToPath(new URL("./classic.html", import.meta.url)),
       },
     },
   },
